@@ -766,6 +766,9 @@ class RRuleIterator implements \Iterator
                     break;
 
                 case 'UNTIL':
+                    if (!is_string($value)) {
+                        throw new InvalidDataException('UNTIL in RRULE must be a single date or date-time value');
+                    }
                     $this->until = DateTimeParser::parse($value, $this->startDate->getTimezone());
 
                     // In some cases events are generated with an UNTIL=
@@ -855,6 +858,10 @@ class RRuleIterator implements \Iterator
                 default:
                     throw new InvalidDataException('Not supported: '.strtoupper($key));
             }
+        }
+
+        if (!isset($this->frequency)) {
+            throw new InvalidDataException('FREQ is required in RRULE');
         }
     }
 
