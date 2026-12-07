@@ -754,7 +754,10 @@ class RRuleIterator implements \Iterator
             $key = strtoupper((string) $key);
             switch ($key) {
                 case 'FREQ':
-                    $value = strtolower((string) $value);
+                    if (!is_string($value)) {
+                        throw new InvalidDataException('FREQ in RRULE must be a single value');
+                    }
+                    $value = strtolower($value);
                     if (!in_array(
                         $value,
                         ['secondly', 'minutely', 'hourly', 'daily', 'weekly', 'monthly', 'yearly'],

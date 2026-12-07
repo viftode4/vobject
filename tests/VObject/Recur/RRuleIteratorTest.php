@@ -1626,6 +1626,12 @@ class RRuleIteratorTest extends TestCase
         new RRuleIterator('COUNT=3', new \DateTime('2011-10-07 12:00:00', new \DateTimeZone('UTC')));
     }
 
+    public function testFreqWithMultipleValues(): void
+    {
+        $this->expectException(InvalidDataException::class);
+        new RRuleIterator('FREQ=DAILY,WEEKLY', new \DateTime('2011-10-07 12:00:00', new \DateTimeZone('UTC')));
+    }
+
     public function testUntilWithMultipleValues(): void
     {
         $this->expectException(InvalidDataException::class);
